@@ -51,7 +51,7 @@ async function loadBase(){[state.suppliers,state.products]=await Promise.all([ap
 async function render(){
   const p=state.page; const titles={dashboard:'نمای کلی',invoices:'فاکتورهای خرید',products:'محصولات و جستجو',suppliers:'تأمین‌کنندگان',drafts:'سفارش‌های پیشنهادی',returns:'مرجوعی کالا',expiring:'تاریخ انقضا',inventory:'موجودی انبار'};
   $('#page-title').textContent=titles[p];
-  $('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));
+  $('#nav').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));
   const c=$('#content'); c.innerHTML='<div class="loading">در حال دریافت اطلاعات…</div>';
   try {
     if(p==='dashboard'){
